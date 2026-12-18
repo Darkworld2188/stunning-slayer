@@ -11,7 +11,7 @@ MAX_DATA_SIZE = 5 * 1024 * 1024
 LAST_SUBMIT_TIME = 0
 COOLDOWN_SECONDS = 8
 ALLOWED_EXT = {'.jpg', '.jpeg', '.png', '.webp'}
-ADMIN_SECRET = "slayer2026"  # Aapka secret password messages dekhne ke liye
+ADMIN_SECRET = "slayer2026"
 
 os.makedirs("uploads", exist_ok=True)
 
@@ -30,7 +30,28 @@ class CloudSlayerHandler(http.server.SimpleHTTPRequestHandler):
         return None
 
     def do_GET(self):
-        # Secret Admin Page to view messages & photos online
+        # Block direct public access to /uploads/
+        if self.path.startswith("/uploads"):
+            self.send_error(403, "Access Denied")
+            return
+
+        # Secret Admin Image Viewer
+        if self.path.startswith(f"/admin-img-{ADMIN_SECRET}/"):
+            img_name = os.path.basename(self.path)
+            img_path = os.path.join("uploads", img_name)
+            if os.path.exists(img_path):
+                ext = os.path.splitext(img_name)[1].lower()
+                ctype = "image/png" if ext == ".png" else ("image/webp" if ext == ".webp" else "image/jpeg")
+                self.send_response(200)
+                self.send_header('Content-type', ctype)
+                self.end_headers()
+                with open(img_path, "rb") as f:
+                    self.wfile.write(f.read())
+            else:
+                self.send_error(404, "Image Not Found")
+            return
+
+        # Secret Admin Messages Page
         if self.path == f"/admin-{ADMIN_SECRET}":
             self.send_response(200)
             self.send_header('Content-type', 'text/html')
@@ -39,9 +60,10 @@ class CloudSlayerHandler(http.server.SimpleHTTPRequestHandler):
             if os.path.exists("messages.txt"):
                 with open("messages.txt", "r") as f:
                     msgs = f.read()
-            page = f"<html><body style='background:#09090b;color:#f4f4f5;font-family:monospace;padding:20px;'><h2 style='color:#e11d48;'>Stunning Slayer - Client Proposals</h2><pre style='background:#141418;padding:15px;border-radius:6px;white-space:pre-wrap;'>{msgs}</pre></body></html>"
+            page = f"<html><body style='background:#09090b;color:#f4f4f5;font-family:sans-serif;padding:20px;'><h2 style='color:#e11d48;'>Stunning Slayer - Client Proposals</h2><div style='background:#141418;padding:18px;border-radius:8px;white-space:pre-wrap;line-height:1.8;'>{msgs}</div></body></html>"
             self.wfile.write(page.encode())
             return
+
         super().do_GET()
 
     def do_POST(self):
@@ -70,7 +92,7 @@ class CloudSlayerHandler(http.server.SimpleHTTPRequestHandler):
         msg = email.message_from_bytes(msg_bytes)
 
         fields = {}
-        saved_file = "No Photo Attached"
+        photo_html = "No Photo Attached"
 
         if msg.is_multipart():
             for part in msg.walk():
@@ -86,9 +108,9 @@ class CloudSlayerHandler(http.server.SimpleHTTPRequestHandler):
                             safe_name = f"img_{datetime.now().strftime('%Y%m%d_%H%M%S')}{ext}"
                             with open(os.path.join("uploads", safe_name), "wb") as img_file:
                                 img_file.write(payload)
-                            saved_file = safe_name
+                            photo_html = f"<a href='/admin-img-{ADMIN_SECRET}/{safe_name}' target='_blank' style='color:#38bdf8;font-weight:bold;'>View Photo ({safe_name})</a>"
                         else:
-                            saved_file = "BLOCKED_INVALID_FILE"
+                            photo_html = "BLOCKED_INVALID_FILE"
                     elif name_param and payload:
                         fields[name_param] = payload.decode('utf-8', errors='ignore')
 
@@ -99,7 +121,7 @@ class CloudSlayerHandler(http.server.SimpleHTTPRequestHandler):
         time_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         with open("messages.txt", "a") as f:
-            f.write(f"--- [{time_now}] ---\nName: {name}\nClient Contact: {contact}\nType: {ctype}\nPhoto: {saved_file}\nDetails: {details}\n\n")
+            f.write(f"<b>--- [{time_now}] ---</b>\nName: {name}\nClient Contact: {contact}\nType: {ctype}\nPhoto: {photo_html}\nDetails: {details}\n<hr style='border-color:#27272a;margin:12px 0;'>\n")
 
         LAST_SUBMIT_TIME = current_time
 
