@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunning Slayer | Contracts & Services</title>
+    <style>
+        :root {
+            --bg-color: #09090b; --card-bg: #141418; --header-bg: rgba(18, 18, 22, 0.95);
+            --text-main: #f4f4f5; --text-muted: #a1a1aa; --accent: #e11d48;
+            --accent-hover: #be123c; --border-color: #27272a;
+        }
+        body.light-theme {
+            --bg-color: #f8fafc; --card-bg: #ffffff; --header-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a; --text-muted: #475569; --accent: #e11d48;
+            --accent-hover: #be123c; --border-color: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; transition: background-color 0.25s, color 0.25s; }
+        header { position: sticky; top: 0; z-index: 100; background-color: var(--header-bg); padding: 14px 20px; text-align: center; border-bottom: 2px solid var(--accent); backdrop-filter: blur(8px); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto; }
+        header h1 { color: var(--accent); font-size: 24px; letter-spacing: 2px; text-transform: uppercase; }
+        .theme-btn { background: transparent; border: 1px solid var(--accent); color: var(--text-main); padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        nav { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-color); }
+        nav a { color: var(--text-main); text-decoration: none; margin: 0 10px; font-size: 13px; font-weight: bold; text-transform: uppercase; }
+        nav a:hover { color: var(--accent); }
+        .hero { text-align: center; padding: 65px 20px 50px; max-width: 750px; margin: 0 auto; }
+        .badge { display: inline-block; background: rgba(225, 29, 72, 0.15); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 14px; text-transform: uppercase; }
+        .hero h2 { font-size: 34px; margin-bottom: 14px; text-transform: uppercase; line-height: 1.2; }
+        .hero span { color: var(--accent); }
+        .hero p { color: var(--text-muted); margin-bottom: 28px; font-size: 15px; }
+        .btn { background-color: var(--accent); color: #ffffff; padding: 12px 26px; text-decoration: none; border-radius: 6px; font-weight: bold; text-transform: uppercase; display: inline-block; border: none; cursor: pointer; font-size: 14px; }
+        .btn:hover { background-color: var(--accent-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--text-main); padding: 8px 16px; border-radius: 5px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .btn-outline:hover { background: var(--accent); color: #fff; }
+        .photo-toggle-btn { background: transparent; border: 1px dashed var(--accent); color: var(--accent); padding: 9px 14px; border-radius: 5px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin-bottom: 16px; text-align: center; }
+        .photo-toggle-btn:hover { background: rgba(225, 29, 72, 0.1); }
+        .section-title { text-align: center; font-size: 24px; margin: 35px 0 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0 20px 30px; max-width: 1000px; margin: 0 auto; }
+        .card { background-color: var(--card-bg); padding: 24px; border-radius: 8px; width: 295px; border: 1px solid var(--border-color); border-top: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 19px; }
+        .card .tag { font-size: 12px; color: var(--text-muted); font-weight: bold; margin-bottom: 10px; display: block; }
+        .card p { color: var(--text-muted); font-size: 14px; }
+        .faq-box { max-width: 600px; margin: 0 auto 35px; padding: 0 20px; }
+        details { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 14px 18px; margin-bottom: 10px; }
+        summary { font-weight: bold; cursor: pointer; color: var(--text-main); font-size: 15px; }
+        details p { margin-top: 10px; color: var(--text-muted); font-size: 14px; }
+        .contract-box { max-width: 560px; margin: 0 auto 50px; background-color: var(--card-bg); padding: 26px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .contract-box label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold; }
+        .contract-box input, .contract-box select, .contract-box textarea { width: 100%; padding: 11px; margin-bottom: 16px; border-radius: 5px; border: 1px solid var(--border-color); background-color: var(--bg-color); color: var(--text-main); font-size: 14px; }
+        footer { text-align: center; padding: 22px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Stunning Slayer</h1>
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Light Mode</button>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#contracts">Contracts</a>
+            <a href="#faq">FAQ</a>
+            <a href="#apply">Submit Proposal</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <span class="badge">Direct & Custom Services</span>
+        <h2>Elite <span>Contracts</span> & Projects</h2>
+        <p>Stunning Slayer par aapka swagat hai. Yahan hum custom web builds, digital contracts, aur tailored technical projects handle karte hain.</p>
+        <a href="#apply" class="btn">Start A Contract</a>
+    </section>
+
+    <h2 class="section-title" id="contracts">Available Contracts</h2>
+    <section class="cards">
+        <div class="card">
+            <div>
+                <h3>01 // Contract Updates</h3>
+                <span class="tag">Delivery: 2 - 4 Days</span>
+                <p>Fast, Secure and Custom service ke liye direct contracts aur active builds.</p>
+            </div>
+            <button class="btn-outline" onclick="selectContract('Contract Updates')">Select This Contract</button>
+        </div>
+        <div class="card">
+            <div>
+                <h3>02 // Custom Operations</h3>
+                <span class="tag">Delivery: Custom Timeline</span>
+                <p>Aapki zaroorat ke hisab se tailored solutions aur dedicated task execution.</p>
+            </div>
+            <button class="btn-outline" onclick="selectContract('Custom Project')">Select This Contract</button>
+        </div>
+        <div class="card">
+            <div>
+                <h3>03 // Technical Setup</h3>
+                <span class="tag">Delivery: 1 - 2 Days</span>
+                <p>Self-hosted systems, clean layouts aur custom configurations ke liye support.</p>
+            </div>
+            <button class="btn-outline" onclick="selectContract('Consultation')">Select This Contract</button>
+        </div>
+    </section>
+
+    <h2 class="section-title" id="faq">Common Questions (FAQ)</h2>
+    <section class="faq-box">
+        <details>
+            <summary>Contract kaise shuru hota hai?</summary>
+            <p>Neeche diye gaye form mein apni details aur budget bharkar submit karein. Review ke baad hum aapke diye gaye contact par sampark karenge.</p>
+        </details>
+        <details>
+            <summary>Kya reference photo bhej sakte hain?</summary>
+            <p>Haan, aap form mein "+ Add Reference Photo" par click karke JPG, PNG, ya WEBP format mein 5MB tak ki image attach kar sakte hain.</p>
+        </details>
+    </section>
+
+    <h2 class="section-title" id="apply">Contract Proposal / Contact</h2>
+    <section class="contract-box">
+        <form action="/submit" method="POST" enctype="multipart/form-data">
+            <label>Client / Alias Name</label>
+            <input type="text" name="name" placeholder="Apna naam ya alias likhein" required>
+
+            <label>Your Contact (Email / Telegram / Handle)</label>
+            <input type="text" name="contact" placeholder="Jahan hum aapse sampark kar sakein" required>
+
+            <label>Contract Type</label>
+            <select name="type" id="contractSelect">
+                <option value="Contract Updates">01 // Contract Updates</option>
+                <option value="Custom Project">02 // Custom Operations</option>
+                <option value="Consultation">03 // Technical Setup</option>
+            </select>
+
+            <button type="button" class="photo-toggle-btn" id="photoToggleBtn" onclick="togglePhotoBox()">+ Add Reference Photo (Optional)</button>
+            <div id="photoUploadBox" style="display: none;">
+                <label>Select Photo (Max 5MB - JPG, PNG, WEBP)</label>
+                <input type="file" name="photo" id="photoInput" accept=".jpg,.jpeg,.png,.webp">
+            </div>
+
+            <label>Contract Details & Budget</label>
+            <textarea name="details" rows="4" placeholder="Apne contract ki details likhein..." required></textarea>
+
+            <button type="submit" class="btn" style="width: 100%;">Submit Contract Proposal</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; Stunning Slayer | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const btn = document.getElementById('themeBtn');
+
+            btn.textContent = document.body.classList.contains('light-theme') ? 'Dark Mode' : 'Light Mode';
+        }
+        function selectContract(typeValue) {
+            document.getElementById('contractSelect').value = typeValue;
+            document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+        }
+        function togglePhotoBox() {
+            const box = document.getElementById('photoUploadBox');
+            const btn = document.getElementById('photoToggleBtn');
+            const input = document.getElementById('photoInput');
+            if (box.style.display === 'none') {
+                box.style.display = 'block';
+                btn.textContent = '× Remove Reference Photo';
+            } else {
+                box.style.display = 'none';
+                input.value = '';
+                btn.textContent = '+ Add Reference Photo (Optional)';
+            }
+        }
+    </script>
+</body>
+</html>
