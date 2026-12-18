@@ -11,7 +11,7 @@ MAX_DATA_SIZE = 5 * 1024 * 1024
 LAST_SUBMIT_TIME = 0
 COOLDOWN_SECONDS = 8
 ALLOWED_EXT = {'.jpg', '.jpeg', '.png', '.webp'}
-ADMIN_SECRET = "slayer2026"
+ADMIN_SECRET = "DarkWorld21376559JM"
 
 os.makedirs("uploads", exist_ok=True)
 
